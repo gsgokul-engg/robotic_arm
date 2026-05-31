@@ -1,0 +1,52 @@
+<launch>
+
+  <arg name="use_sim_time" default="true"/>
+
+  <let name="urdf_path" value="$(find-pkg-share ur10_description)/urdf/ur10.urdf.xacro"/>
+
+  
+    <include file="$(find-pkg-share gazebo_ros)/launch/gazebo.launch.py">
+    </include>
+  
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" output="screen">
+    <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" />
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+    <!-- <node pkg="controller_manager" exec="ros2_control_node" output="screen">
+        <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" />
+        <param from="$(find-pkg-share ur10_bringup)/config/ros2_controllers.yaml"/>
+        <param name="use_sim_time" value="$(var use_sim_time)"/>
+    </node> -->
+
+  <node pkg="gazebo_ros" exec="spawn_entity.py"
+        name="spawn_entity"
+        output="screen"
+        args="-entity ur10 -topic robot_description">
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+  <node pkg="controller_manager" exec="spawner"
+        args="joint_state_broadcaster"/>
+
+  <node pkg="controller_manager" exec="spawner"
+        args="arm_group_controller"/>
+
+  <node pkg="controller_manager" exec="spawner"
+        args="gripper_group_controller"/>
+
+
+  <node pkg="rviz2" exec="rviz2" output="screen"
+        args="-d $(find-pkg-share ur10_description)/config/arm.rviz">
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+ 
+  <include file="$(find-pkg-share ur10_moveit_config)/launch/move_group.launch.py">
+  </include>
+
+  <node pkg="ur10_control" exec="ur10_commander">
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+</launch>

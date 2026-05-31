@@ -1,0 +1,4 @@
+<launch>
+    <include file="$(find-pkg-share ur10_description)/launch/display.launch"/>
+    <include file="$(find-pkg-share ur10_description)/launch/gazebo.launch"/>
+</launch>

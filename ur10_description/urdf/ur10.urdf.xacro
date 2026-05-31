@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+    <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur10">
+    <xacro:include filename="ur10_arm.xacro"/>
+    <xacro:include filename="gripper.xacro" />
+    <xacro:include filename="ur10.ros2_control.xacro" />
+    <xacro:include filename="ur10.gazebo"/>
+    <xacro:include filename="ur10_plugins.gazebo" />
+    <xacro:include filename="camera.xacro"/>
+
+    <link name="robot_base">
+        <visual>
+            <geometry>
+                <cylinder radius="0.2" length="0.5"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.25" rpy="0.0 0.0 0.0"/>
+            <material name="green">
+                <color rgba="0.0 1.0 0.0 1.0"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="robot_base_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.5" rpy="0.0 0.0 0.0"/>
+        <parent link="robot_base"/>
+        <child link="base_link"/>
+    </joint>
+    
+    <link name="world"/>
+    <joint name="robot_base_world" type="fixed">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="world"/>
+        <child link="robot_base"/>
+    </joint>
+
+    <joint name="tool_gripper_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="tool0"/>
+        <child link="robotiq_85_base_link"/>
+    </joint>
+</robot>

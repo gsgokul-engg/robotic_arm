@@ -1,0 +1,174 @@
+<?xml version="1.0"?>
+<robot name="ur10_gazebo" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+ 
+    <xacro:property name="link_friction" value="0.5"/>
+    <xacro:property name="joint_damping" value="0.1"/>
+
+
+
+    <gazebo reference="base_link">
+        <selfCollide>false</selfCollide>
+        <material>Gazebo/DarkGrey</material>
+    </gazebo>
+
+    <gazebo reference="shoulder_link">
+        <material>Gazebo/LightGrey</material>
+        <selfCollide>true</selfCollide>
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+    </gazebo>
+
+    <gazebo reference="upper_arm_link">
+        <material>Gazebo/LightGrey</material>
+        <selfCollide>true</selfCollide>
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+    </gazebo>
+
+    <gazebo reference="forearm_link">
+        <material>Gazebo/LightGrey</material>
+        <selfCollide>true</selfCollide>
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+    </gazebo>
+
+    <gazebo reference="wrist_1_link">
+        <material>Gazebo/DarkGrey</material>
+        <selfCollide>true</selfCollide>
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+    </gazebo>
+
+    <gazebo reference="wrist_2_link">
+        <material>Gazebo/DarkGrey</material>
+        <selfCollide>true</selfCollide>
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+    </gazebo>
+
+    <gazebo reference="wrist_3_link">
+        <material>Gazebo/DarkGrey</material>
+        <selfCollide>true</selfCollide>
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+    </gazebo>
+
+    <gazebo reference="ee_link">
+        <material>Gazebo/Blue</material>
+        <selfCollide>true</selfCollide>
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+    </gazebo>
+
+   
+
+    <gazebo reference="shoulder_pan_joint">
+        <damping>${joint_damping}</damping>
+    </gazebo>
+
+    <gazebo reference="shoulder_lift_joint">
+        <damping>${joint_damping}</damping>
+    </gazebo>
+
+    <gazebo reference="elbow_joint">
+        <damping>${joint_damping}</damping>
+    </gazebo>
+
+    <gazebo reference="wrist_1_joint">
+        <damping>${joint_damping}</damping>
+    </gazebo>
+
+    <gazebo reference="wrist_2_joint">
+        <damping>${joint_damping}</damping>
+    </gazebo>
+
+    <gazebo reference="wrist_3_joint">
+        <damping>${joint_damping}</damping>
+    </gazebo>
+
+
+
+    <gazebo reference="robotiq_85_base_link">
+        <selfCollide>true</selfCollide>
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    <gazebo reference="left_outer_knuckle">
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    <gazebo reference="left_outer_finger">
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    <gazebo reference="left_inner_knuckle">
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    <gazebo reference="left_inner_finger">
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    <gazebo reference="right_inner_knuckle">
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    <gazebo reference="right_inner_finger">
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    <gazebo reference="right_outer_knuckle">
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    <gazebo reference="right_outer_finger">
+        <mu1>${link_friction}</mu1>
+        <mu2>${link_friction}</mu2>
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    
+
+    <gazebo reference="finger_joint">
+        <damping>5.0</damping>
+        <friction>1.0</friction>
+    </gazebo>
+
+    <gazebo reference="left_inner_knuckle_joint">
+        <damping>5.0</damping>
+    </gazebo>
+
+    <gazebo reference="left_inner_finger_joint">
+        <damping>5.0</damping>
+    </gazebo>
+
+    <gazebo reference="right_inner_knuckle_joint">
+        <damping>5.0</damping>
+    </gazebo>
+
+    <gazebo reference="right_inner_finger_joint">
+        <damping>5.0</damping>
+    </gazebo>
+
+    <gazebo reference="right_outer_knuckle_joint">
+        <damping>5.0</damping>
+    </gazebo>
+
+</robot>

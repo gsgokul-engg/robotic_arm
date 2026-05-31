@@ -1,0 +1,14 @@
+<launch>
+
+    <let name="urdf_path" value="$(find-pkg-share ur10_description)/urdf/ur10.urdf.xacro"/>
+
+  
+    <node pkg="robot_state_publisher" exec="robot_state_publisher" output="screen">
+        <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" />
+    </node>
+
+    
+    <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui" output="screen"/>
+
+    <node pkg="rviz2" exec="rviz2" output="screen" args="-d $(find-pkg-share ur10_description)/config/arm.rviz"/>
+</launch>
