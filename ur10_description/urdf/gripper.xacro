@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotiq_arg85_description" >
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotiq_gripper" >
   <link
     name="robotiq_85_base_link">
     <inertial>
@@ -194,7 +194,7 @@
     </collision>
   </link>
   <joint
-    name="left_inner_knuckle_joint_mimic"
+    name="left_inner_knuckle_joint"
     type="revolute">
     <origin
       xyz="0.0127000000001501 0 0.0693074999999639"
@@ -257,7 +257,7 @@
     </collision>
   </link>
   <joint
-    name="left_inner_finger_joint_mimic"
+    name="left_inner_finger_joint"
     type="revolute">
     <origin
       xyz="0.034585310861294 0 0.0454970193817975"
@@ -320,7 +320,7 @@
     </collision>
   </link>
   <joint
-    name="right_inner_knuckle_joint_mimic"
+    name="right_inner_knuckle_joint"
     type="revolute">
     <origin
       xyz="-0.0126999999998499 0 0.0693075000000361"
@@ -383,7 +383,7 @@
     </collision>
   </link>
   <joint
-    name="right_inner_finger_joint_mimic"
+    name="right_inner_finger_joint"
     type="revolute">
     <origin
       xyz="0.0341060475457406 0 0.0458573878541688"
@@ -446,7 +446,7 @@
     </collision>
   </link>
   <joint
-    name="right_outer_knuckle_joint_mimic"
+    name="right_outer_knuckle_joint"
     type="revolute">
     <origin
       xyz="-0.0306011444258893 0 0.0627920162695395"
@@ -458,7 +458,7 @@
     <axis
       xyz="0 1 0" />
     <limit
-      lower="-0.8757"
+      lower="-0.725"
       upper="0"
       velocity="2.0"
       effort="1000" />
@@ -522,14 +522,4 @@
       xyz="0 1 0" />
       <dynamics damping="5.0" friction="1.0"/>
   </joint>
-
-  <!-- <transmission name="finger_transmission">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="finger_joint">
-      <hardwareInterface>position</hardwareInterface>
-    </joint>
-    <actuator name="finger_motor">
-      <mechanicalReduction>1.0</mechanicalReduction>
-    </actuator>
-  </transmission> -->
 </robot>

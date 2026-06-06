@@ -153,10 +153,12 @@
 
     <gazebo reference="left_inner_knuckle_joint">
         <damping>5.0</damping>
+        <friction>1.0</friction>
     </gazebo>
 
     <gazebo reference="left_inner_finger_joint">
         <damping>5.0</damping>
+        <friction>1.0</friction>
     </gazebo>
 
     <gazebo reference="right_inner_knuckle_joint">

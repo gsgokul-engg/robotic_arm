@@ -51,6 +51,7 @@
                 </state_interface>
             </joint>
 
+
         </ros2_control>
     </xacro:macro>
 </robot>

@@ -2,7 +2,7 @@
 controller_manager:
   ros__parameters:
     update_rate: 100  # Hz
-
+  
     arm_group_controller:
       type: joint_trajectory_controller/JointTrajectoryController
 
@@ -42,4 +42,4 @@ gripper_group_controller:
     state_interfaces:
       - position
     
-    allow_nonzero_velocity_at_trajectory_end: true
+

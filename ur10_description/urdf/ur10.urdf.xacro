@@ -2,10 +2,11 @@
     <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur10">
     <xacro:include filename="ur10_arm.xacro"/>
     <xacro:include filename="gripper.xacro" />
-    <xacro:include filename="ur10.ros2_control.xacro" />
+    <xacro:include filename="camera.xacro"/>
     <xacro:include filename="ur10.gazebo"/>
     <xacro:include filename="ur10_plugins.gazebo" />
-    <xacro:include filename="camera.xacro"/>
+    <xacro:include filename="ur10.ros2_control.xacro" />
+   
 
     <link name="robot_base">
         <visual>
@@ -37,4 +38,9 @@
         <parent link="tool0"/>
         <child link="robotiq_85_base_link"/>
     </joint>
+
+
+    
+
+
 </robot>
