@@ -4,8 +4,10 @@
 
   <let name="urdf_path" value="$(find-pkg-share ur10_description)/urdf/ur10.urdf.xacro"/>
 
+  <let name="world_path" value="$(find-pkg-share ur10_description)/worlds/empty.sdf"/>
   
     <include file="$(find-pkg-share gazebo_ros)/launch/gazebo.launch.py">
+    <arg name="world" value="$(var world_path)"/>
     </include>
   
   <node pkg="robot_state_publisher" exec="robot_state_publisher" output="screen">
@@ -23,7 +25,6 @@
         name="spawn_entity"
         output="screen"
         args="-entity ur10 -topic robot_description">
-    <param name="use_sim_time" value="$(var use_sim_time)"/>
   </node>
 
   <node pkg="controller_manager" exec="spawner"
@@ -48,5 +49,7 @@
   <node pkg="ur10_control" exec="ur10_commander">
     <param name="use_sim_time" value="$(var use_sim_time)"/>
   </node>
+
+  <node pkg="ur10_cv" exec="ur10_cv"></node>
 
 </launch>

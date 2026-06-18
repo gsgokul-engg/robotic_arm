@@ -8,10 +8,11 @@
     </plugin>
   </gazebo>
 
-  <gazebo reference="camera_optical_frame"> 
-      <sensor type="camera" name="gripper_camera">
+
+    <gazebo reference="monitor_camera_frame"> 
+      <sensor type="camera" name="monitor_camera">
       <update_rate>30.0</update_rate>
-      <camera name="gripper_camera">
+      <camera name="monitor_camera">
       <horizontal_fov>2.094</horizontal_fov>
       <image>
           <width>640</width>
@@ -28,13 +29,13 @@
           <stddev>0.007</stddev>
       </noise>
       </camera>
-      <plugin name="ur10_camera_controller" filename="libgazebo_ros_camera.so">
+      <plugin name="monitor_camera_controller" filename="libgazebo_ros_camera.so">
       <alwaysOn>true</alwaysOn>
       <updateRate>30.0</updateRate>
-      <cameraName>gripper_camera</cameraName>
-      <imageTopicName>image_raw</imageTopicName>
-      <cameraInfoTopicName>camera_info</cameraInfoTopicName>
-      <frameName>camera_optical_frame</frameName>
+      <cameraName>monitor_camera</cameraName>
+      <imageTopicName>monitor_camera/image_raw</imageTopicName>
+      <cameraInfoTopicName>monitor_camera/camera_info</cameraInfoTopicName>
+      <frameName>monitor_camera</frameName>
       <hackBaseline>0.07</hackBaseline>
       <distortionK1>0.0</distortionK1>
       <distortionK2>0.0</distortionK2>

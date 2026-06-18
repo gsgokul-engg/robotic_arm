@@ -1,19 +1,11 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur10">
     
-  <link name="camera_link"/>
-  <link name="camera_optical_frame"/>
 
-
-  <joint name="camera_joint" type="fixed">
-    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
-    <parent link="tool0"/>
-    <child link="camera_link"/>
-  </joint>
-
-  <joint name="camera_optical_joint" type="fixed">
-    <origin xyz="0.0 -0.08 0.0" rpy="0.0 -1.57 0.0"/>
-    <parent link="camera_link"/>
-    <child link="camera_optical_frame"/>
+  <link name="monitor_camera_frame"/>
+  <joint name="monitor_camera_joint" type="fixed">
+    <origin xyz="0.0 1.2 1.7" rpy="0.0 1.57 0.0"/>
+    <parent link="robot_base"/>
+    <child link="monitor_camera_frame"/>
   </joint>
 </robot>

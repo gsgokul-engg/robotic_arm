@@ -5,7 +5,7 @@
   <arg name="world" default="$(find-pkg-share ur10_description)/worlds/empty.sdf"/>
 
   <include file="$(find-pkg-share gazebo_ros)/launch/gazebo.launch.py">
-    <arg name="world" value="$(var world)" />
+    <!-- <arg name="world" value="$(var world)" /> -->
   </include>
 
 
